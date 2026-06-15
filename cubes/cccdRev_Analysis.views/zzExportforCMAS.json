@@ -1,0 +1,131 @@
+{
+	"@type":"NativeView",
+	"Name":"zzExportforCMAS",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Subsets('zzExportforCMAS')"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Subsets('zzExportforCMAS')"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('Total USD')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Operating_Days')/Hierarchies('cccdRev_Operating_Days')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Operating_Days')/Hierarchies('cccdRev_Operating_Days')/Elements('No Rev_Operating_Days')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Itinerary')/Hierarchies('cccdRev_Itinerary')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Itinerary')/Hierarchies('cccdRev_Itinerary')/Elements('No Rev_Itinerary')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_PortOfDep')/Hierarchies('cccdRev_PortOfDep')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_PortOfDep')/Hierarchies('cccdRev_PortOfDep')/Elements('No Rev_PortOfDep')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('No Charter')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('ADJ_IBC')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Game')/Hierarchies('cccdRev_Game')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Game')/Hierarchies('cccdRev_Game')/Elements('No Rev_Game')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Index')/Hierarchies('cccdRev_Index')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Index')/Hierarchies('cccdRev_Index')/Elements('No Rev_Index')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Subsets('zzExportforCMAS')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2027')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":false,
+	"SuppressEmptyRows":false,
+	"FormatString":"",
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"ViewExtractSkipRuleValues": false
+}

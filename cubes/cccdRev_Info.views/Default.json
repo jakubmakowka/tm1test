@@ -1,0 +1,86 @@
+{
+	"@type":"NativeView",
+	"Name":"Default",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Info_Msr')/Hierarchies('cccdRev_Info_Msr')"
+				},
+				"Expression":"{[cccdRev_Info_Msr].[cccdRev_Info_Msr].[Start Date], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[End Date], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Pax Count], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[PortOfDep], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Operating Days (Text)], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Operating Days], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Sea Days], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Currency], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Itinerary], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[OPCO Itinerary], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Charter], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Casino Open], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Description], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[OPCO Voyage ID], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[CCCD Voyage ID], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Financial Period Type], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Operating Days (Number)], [cccdRev_Info_Msr].[cccdRev_Info_Msr].[Financial Period Type Override]}"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Index')/Hierarchies('cccdRev_Index')"
+				},
+				"Expression":"{TM1SubsetAll([cccdRev_Index])}"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')"
+				},
+				"Alias":"Name",
+				"Expression":"{[cccdScenario].[cccdScenario].[Budget], [cccdScenario].[cccdScenario].[Forecast]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')"
+				},
+				"Expression":"{[cccdYear].[cccdYear].[2027]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2027')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{[cccdShip].[cccdShip].[221]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('221')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":false,
+	"SuppressEmptyRows":false,
+	"FormatString":"",
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

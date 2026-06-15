@@ -1,0 +1,1 @@
+SELECT {[rf_surf_Calendar_Msr].[rf_surf_Calendar_Msr].MEMBERS} ON 0, {[cmasYear].[cmasYear].[2025]}*{EXCEPT({TM1FILTERBYLEVEL(TM1SUBSETALL([cmasMonth].[cmasMonth]) , 0)}, {[cmasMonth].[cmasMonth].[Opening Balance]}, ALL)} ON 1 FROM [rf_surf_Calendar]

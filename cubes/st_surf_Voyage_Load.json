@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"st_surf_Voyage_Load",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cmasOperatingSegment')"
+		},
+		{
+			"@id":"Dimensions('st_surf_Voyage_Msr')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"st_surf_Voyage_Load.views/Default.json"
+	]
+}

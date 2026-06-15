@@ -1,0 +1,26 @@
+{
+	"@type":"Cube",
+	"Name":"rf_Rev_Ship_Info",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')"
+		},
+		{
+			"@id":"Dimensions('rf_Rev_Ship_Info_Msr')"
+		}
+	],
+	"Rules@Code.link":"rf_Rev_Ship_Info.rules",
+	"Views@Code.links":
+	[
+		"rf_Rev_Ship_Info.views/Default.json",
+		"rf_Rev_Ship_Info.views/ALB Plan Review.json",
+		"rf_Rev_Ship_Info.views/Winnie.json"
+	]
+}

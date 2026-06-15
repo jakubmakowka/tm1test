@@ -1,0 +1,23 @@
+{
+	"@type":"Cube",
+	"Name":"cn_Month_Info",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')"
+		},
+		{
+			"@id":"Dimensions('cn_Month_Info_Msr')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"cn_Month_Info.views/Default.json"
+	]
+}

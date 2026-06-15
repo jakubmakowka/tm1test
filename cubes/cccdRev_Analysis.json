@@ -1,0 +1,59 @@
+{
+	"@type":"Cube",
+	"Name":"cccdRev_Analysis",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdCurrency')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Operating_Days')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Itinerary')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_PortOfDep')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Game')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Index')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')"
+		}
+	],
+	"Rules@Code.link":"cccdRev_Analysis.rules",
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('cccdRev_Analysis_Msr')"
+	},
+	"Views@Code.links":
+	[
+		"cccdRev_Analysis.views/CCL Alaska GGR Estimate.json",
+		"cccdRev_Analysis.views/Default.json",
+		"cccdRev_Analysis.views/Forecast PCD-ALBD.json",
+		"cccdRev_Analysis.views/PCD ALBD.json",
+		"cccdRev_Analysis.views/zzCompareVoyages.json",
+		"cccdRev_Analysis.views/zzExportCMAS.json",
+		"cccdRev_Analysis.views/zzExportforCMAS.json",
+		"cccdRev_Analysis.views/zzExportCMASsorted.json"
+	]
+}

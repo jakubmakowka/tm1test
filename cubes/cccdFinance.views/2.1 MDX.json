@@ -1,0 +1,43 @@
+{
+	"@type":"MDXView",
+	"Name":"2.1 MDX",
+	"MDX@Code.link":"2.1 MDX.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdAccount].[cccdAccount]": "CodeName",
+			"[cccdAnalysis].[cccdAnalysis]": "CodeName",
+			"[cccdCenter].[cccdCenter]": "CodeName",
+			"[cccdScenario].[cccdScenario]": "Name",
+			"[cccdShip].[cccdShip]": "CodeName"
+		},
+		"ContextSets": {
+			"[cccdAnalysis].[cccdAnalysis]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[cccdBook].[cccdBook]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[cccdCenter].[cccdCenter]": {
+				"Expression": "{[cccdCenter].[cccdCenter].[5225]}"
+			},
+			"[cccdShip].[cccdShip]": {
+				"Expression": "{[cccdShip].[cccdShip].[215]}"
+			},
+			"[cccdYear].[cccdYear]": {
+				"Expression": "{[cccdYear].[cccdYear].[2025], [cccdYear].[cccdYear].[2024], [cccdYear].[cccdYear].[2023], [cccdYear].[cccdYear].[2022], [cccdYear].[cccdYear].[2021], [cccdYear].[cccdYear].[2020], [cccdYear].[cccdYear].[2019], [cccdYear].[cccdYear].[2018]}"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdAccount].[cccdAccount]": false,
+			"[cccdAnalysis].[cccdAnalysis]": false,
+			"[cccdBook].[cccdBook]": false,
+			"[cccdCenter].[cccdCenter]": false,
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

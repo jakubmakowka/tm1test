@@ -1,0 +1,22 @@
+SKIPCHECK;
+
+['ALB','2023','Dec']=N:STET;
+
+['ALB']=N: IF (DB('rf_Rev_Ship_Info',!cccdShip,!cccdYear,!cccdPeriod,'ALB Override')@='Y' % numbr(!cccdYear) < 2023,
+                     STET,
+							DB('rf_Rev_Ship_Info',
+							!cccdShip,
+                            IF(!cccdPeriod @= 'Dec', ATTRS('cccdYear',!cccdYear,'Prior Year'),!cccdYear),
+                            ATTRS('cccdPeriod',!cccdPeriod,'Prior Period'),
+							!rf_Rev_Ship_Info_Msr));
+
+FEEDERS;
+
+#['ALB'] =>      ['Year'];
+['ALB'] =>      DB('rf_Rev_Ship_Info',
+                           !cccdShip,
+                           IF(!cccdPeriod @= 'Nov', ATTRS('cccdYear',!cccdYear,'Next Year'),!cccdYear),
+                           ATTRS('cccdPeriod',!cccdPeriod,'Next Period'),
+                           !rf_Rev_Ship_Info_Msr);
+                           
+

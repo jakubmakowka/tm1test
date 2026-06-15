@@ -1,0 +1,132 @@
+SKIPCHECK;
+
+
+
+#----------------------------------------
+#PCD - Pull from CMAS into Account Dim
+#----------------------------------------
+# WG 08-23-2022 
+
+['Original',cccdAnalysis:'0000',cccdCenter:'0000','903002', 'Actuals'] = N:
+
+   IF ( DB('}cccdFinance_MonthInfo',!cccdYear,!cccdPeriod,'Start-of-Month')>= DB('}cccdFinance_MonthInfo','2015','Aug','Start-of-Month'),
+          DB('cmasOperatingSegmentAnalysis',!cccdShip,'Total Voyages','Total PORT_OF_DEPARTURE','Total CHARTER_NAME','Total ITINERARY','All Operating Days','VOYAGE STATS','Total Currency','Actual','Balance',!cccdYear,!cccdPeriod,'PCD'),
+          DB('cccdRev_Analysis', 'Actuals', 'Total USD', 'All Operating Days', 'All Itineraries', 'All Ports', 'ALL Charters', !cccdShip, 'Total Games', 'Total Items', !cccdYear, !cccdPeriod, 'PCD')
+         );
+
+['Original',cccdAnalysis:'0000',cccdCenter:'0000','903002'] =  N:
+
+   IF ( DB('}cccdFinance_MonthInfo',!cccdYear,!cccdPeriod,'Start-of-Month')>= DB('}cccdFinance_MonthInfo','2015','Aug','Start-of-Month'),
+          DB('cmasOperatingSegmentAnalysis',!cccdShip,'Total Voyages','Total PORT_OF_DEPARTURE','Total CHARTER_NAME','Total ITINERARY','All Operating Days','VOYAGE STATS','Total Currency',!cccdScenario,'Balance',!cccdYear,!cccdPeriod,'PCD'),
+          DB('cccdRev_Analysis', !cccdScenario, 'Total USD', 'All Operating Days', 'All Itineraries', 'All Ports', 'ALL Charters', !cccdShip, 'Total Games', 'Total Items', !cccdYear, !cccdPeriod, 'PCD')
+         );
+
+['Profit Per PCD'] = DB('cccdFinance', 'Balance', !cccdCenter, !cccdAnalysis, !cccdShip, !cccdScenario, 'Total Profit', !cccdYear, !cccdPeriod )  \ [cccdAnalysis:'0000',cccdCenter:'0000','903002'];
+
+['GGR Per PCD'] = DB('cccdFinance', 'Balance', !cccdCenter, !cccdAnalysis, !cccdShip, !cccdScenario, 'Total Gross Revenues', !cccdYear, !cccdPeriod )  \ [cccdAnalysis:'0000',cccdCenter:'0000','903002'];
+
+
+#----------------------------------------
+#ALBD - Pull from CMAS into Account Dim
+#----------------------------------------
+# WG 08-23-2022 
+
+['Original',cccdAnalysis:'0000',cccdCenter:'0000','903001', 'Actuals'] = N:
+
+   IF ( DB('}cccdFinance_MonthInfo',!cccdYear,!cccdPeriod,'Start-of-Month')>= DB('}cccdFinance_MonthInfo','2015','Dec','Start-of-Month'),
+          DB('cmasOperatingSegmentAnalysis',!cccdShip,'Total Voyages','Total PORT_OF_DEPARTURE','Total CHARTER_NAME','Total ITINERARY','All Operating Days','VOYAGE STATS','Total Currency','Actual','Balance',!cccdYear,!cccdPeriod,'ALBD'),
+          DB('cccdRev_Analysis', 'Actuals', 'Total USD', 'All Operating Days', 'All Itineraries', 'All Ports', 'ALL Charters', !cccdShip, 'Total Games', 'Total Items', !cccdYear, !cccdPeriod, 'ALBD')
+         );
+
+['Original',cccdAnalysis:'0000',cccdCenter:'0000','903001'] = N:
+
+   IF ( DB('}cccdFinance_MonthInfo',!cccdYear,!cccdPeriod,'Start-of-Month')>= DB('}cccdFinance_MonthInfo','2015','Dec','Start-of-Month'),
+          DB('cmasOperatingSegmentAnalysis',!cccdShip,'Total Voyages','Total PORT_OF_DEPARTURE','Total CHARTER_NAME','Total ITINERARY','All Operating Days','VOYAGE STATS','Total Currency',!cccdScenario,'Balance',!cccdYear,!cccdPeriod,'ALBD'),
+          DB('cccdRev_Analysis', !cccdScenario, 'Total USD', 'All Operating Days', 'All Itineraries', 'All Ports', 'ALL Charters', !cccdShip, 'Total Games', 'Total Items', !cccdYear, !cccdPeriod, 'ALBD')
+         );
+
+['Profit Per ALBD'] =  DB('cccdFinance', 'Balance', !cccdCenter, !cccdAnalysis, !cccdShip, !cccdScenario, 'Total Profit', !cccdYear, !cccdPeriod )\ [cccdAnalysis:'0000',cccdCenter:'0000','903001'];
+
+['GGR Per ALBD'] =  DB('cccdFinance', 'Balance', !cccdCenter, !cccdAnalysis, !cccdShip, !cccdScenario, 'Total Gross Revenues', !cccdYear, !cccdPeriod )\ [cccdAnalysis:'0000',cccdCenter:'0000','903001'];
+
+['Occupancy'] =  ['PCD']\['ALBD'];
+
+
+
+['Forecast']=N:IF(NUMBR(!cccdYear) < NUMBR( DB( '}cccdControls', 'Value', ' Current Actual Year') ),
+     ['Actuals'],
+     IF(NUMBR(!cccdYear) = NUMBR( DB( '}cccdControls', 'Value', 'Current Actual Year') ) &
+         NUMBR( ATTRS( 'cccdPeriod', !cccdPeriod, 'Periodval') ) <= NUMBR( ATTRS( 'cccdPeriod', DB( '}cccdControls', 'Value', 'Current Actual Month'), 'Periodval') ),
+           ['Actuals'],
+           CONTINUE)
+);
+
+
+# ======================================================================
+# Get result information from the finFinPlan-LineItem model
+# ======================================================================
+[]=N:if(ELISANC('cccdScenario','Planning Scenarios',!cccdScenario)=1,CONTINUE,STET);
+
+['Original']= N:
+     IF (ATTRS('cccdAccount',!cccdAccount,'Force LID') @= 'Y',
+          DB('cccdFinance_LineItem',!cccdCenter,!cccdAnalysis,!cccdShip,!cccdScenario,!cccdAccount,'Total Line Items',!cccdYear,!cccdPeriod),
+          IF(DB('cccdFinance_LineItem',!cccdCenter,!cccdAnalysis,!cccdShip,!cccdScenario,!cccdAccount,'Total Line Items',!cccdYear,'HASDATA') <>0,
+              DB('cccdFinance_LineItem',!cccdCenter,!cccdAnalysis,!cccdShip,!cccdScenario,!cccdAccount,'Total Line Items',!cccdYear,!cccdPeriod)
+              ,
+              CONTINUE
+          )
+     );
+
+#Pull for No
+
+['Original','5225',cccdAnalysis:'0000','422010'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Slots','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                                                 DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'NoRev_Game','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','422015'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Table Games','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','422020'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Arcade Games','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','422025'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Tournaments','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','422030'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Bingo','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','422005'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Massage Chairs','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Poker','Total Items',!cccdYear,!cccdPeriod,'WIN')+
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Horseracing','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+					DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Lottery Scratch-Off','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Misc Income','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Megacash Annuity','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'BlackjackPro','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Electronic Roulette','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Casino Raffle','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+					DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Quiz Machine','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Casino Vault','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'ADJ_OTH','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Mobile','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Lottery Keno','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Virtual Sports','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Pushers Other','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'DigiCasino','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+
+['Original','5225',cccdAnalysis:'0000','426805'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Cash Advance Fees','Total Items',!cccdYear,!cccdPeriod,'WIN');
+
+['Original','5225',cccdAnalysis:'0000','421020'] = N: DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Used Card Sales','Total Items',!cccdYear,!cccdPeriod,'WIN') +
+                                                                                DB('cccdRev_Analysis',!cccdScenario,'Total USD','All Operating Days','All Itineraries','All Ports','ALL Charters',!cccdShip,'Casino Merchandise Sales','Total Items',!cccdYear,
+!cccdPeriod,'WIN');
+
+['Stats'] = 0;
+
+FEEDERS;
+#['Balance'] => ['Balance Per PCD'],['Balance Per ALBD'];
+#['Balance'] => ['Balance Per PCD'],['Balance Per ALBD'],['Profit Per PCD'],['Profit Per ALBD'],['GGR Per PCD'],['GGR Per ALBD'];
+['Balance'] => ['Profit Per PCD'],['Profit Per ALBD'],['GGR Per PCD'],['GGR Per ALBD'];
+['ALBD'] => ['Occupancy'];
+['Actuals']=>['Forecast'];
+
+
+
+
+
+
+

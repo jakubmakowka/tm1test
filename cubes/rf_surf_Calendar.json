@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"rf_surf_Calendar",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cmasYear')"
+		},
+		{
+			"@id":"Dimensions('cmasMonth')"
+		},
+		{
+			"@id":"Dimensions('rf_surf_Calendar_Msr')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"rf_surf_Calendar.views/Default.json"
+	]
+}

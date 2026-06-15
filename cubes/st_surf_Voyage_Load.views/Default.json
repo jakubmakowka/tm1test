@@ -1,0 +1,17 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdShip].[cccdShip]": "CodeName"
+		},
+		"ExpandAboves": {
+			"[cccdShip].[cccdShip]": false
+		}
+	},
+	"TM1Data": {
+		"Cube": "st_surf_Voyage_Load",
+		"Server": "CCCD"
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"@type":"MDXView",
+	"Name":"zzTBD_ExportALBD",
+	"MDX@Code.link":"zzTBD_ExportALBD.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdShip].[cccdShip]": "MEMBER_NAME",
+			"[cmasMeasure].[cmasMeasure]": "Description",
+			"[cmasOperatingSegment].[cmasOperatingSegment]": "Description",
+			"[cmasRevenueType].[cmasRevenueType]": "CodeName",
+			"[cmasScenario].[cmasScenario]": "Name"
+		},
+		"ContextSets": {},
+		"ExpandAboves": {
+			"[cccdShip].[cccdShip]": false,
+			"[cmasBook].[cmasBook]": false,
+			"[cmasCHARTER_NAME].[cmasCHARTER_NAME]": false,
+			"[cmasCurrency].[cmasCurrency]": false,
+			"[cmasITINERARY].[cmasITINERARY]": false,
+			"[cmasMeasure].[cmasMeasure]": false,
+			"[cmasMonth].[cmasMonth]": false,
+			"[cmasOperatingSegment].[cmasOperatingSegment]": false,
+			"[cmasPORT_OF_DEPARTURE].[cmasPORT_OF_DEPARTURE]": false,
+			"[cmasRev_Operating_Days].[cmasRev_Operating_Days]": false,
+			"[cmasRevenueType].[cmasRevenueType]": false,
+			"[cmasScenario].[cmasScenario]": false,
+			"[cmasYear].[cmasYear]": false
+		}
+	}
+}

@@ -1,0 +1,114 @@
+FEEDSTRINGS;
+SKIPCHECK;
+
+[{'207','706'}]=N:STET;
+
+[{'Start Date', 'End Date', 'End of Period Date', 'PAX Count'}] = C: 0;
+
+['Start Date', 'Fin Period 1'] = N:DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Start Date') ;
+
+['End of Period Date', 'Fin Period 1'] = N:
+    IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Financial Period Type') @= 'M', 
+        DB('}cccdFinance_MonthInfo',
+            IF (TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\M') @= 'DEC', 
+                STR(NUMBR(TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\Y')) + 1,4,0),
+                TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\Y')),
+            TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\M'),
+            'End-of-Month')
+    ,
+        DB('}cccdFinance_MonthInfo',
+						IF (TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\M') @= 'DEC', 
+                        	STR(NUMBR(TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\Y')) + 1,4,0)
+                            ,
+                            TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\Y')),
+						ATTRS('cccdPeriod',TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21916,'\M'),'Last Month in Qtr'),
+						'End-of-Month')
+    );
+
+['Operating Days in Period', 'Fin Period 1'] = N: 
+  IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)') > 10,
+    ['End Date'] - ['Start Date'],
+    DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)'));
+
+['End of Period Date'] = N:
+    IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Financial Period Type') @= 'M', 
+        DB('}cccdFinance_MonthInfo',
+            IF (TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\M') @= 'DEC', 
+                STR(NUMBR(TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\Y')) + 1,4,0),
+                TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\Y')),
+            TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\M'),
+            'End-of-Month')
+    ,
+        DB('}cccdFinance_MonthInfo',
+						IF (TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\M') @= 'DEC', 
+                        	STR(NUMBR(TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\Y')) + 1,4,0)
+                            ,
+                            TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\Y')),
+						ATTRS('cccdPeriod',TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Start Date')-21915,'\M'),'Last Month in Qtr'),
+						'End-of-Month')
+    );
+
+['End Date', 'Fin Period 1'] = N: 
+    IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)') > 10,
+        MIN(
+            DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'End Date'),
+            DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End of Period Date')),
+        DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'End Date')
+);
+
+['End Date'] = N: 
+    IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)') > 10,
+        MIN(
+            DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'End Date'),
+            DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End of Period Date')),
+        0
+);
+
+['Start Date'] = N:
+    IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)') > 10,
+        IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'End Date') > 
+            DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, ATTRS ('cccdFinPeriods', !cccdFinPeriods, 'Prior Period'), !cccdShip, !cccdRev_Index, 'End Date'),
+          DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, ATTRS ('cccdFinPeriods', !cccdFinPeriods, 'Prior Period'), !cccdShip, !cccdRev_Index, 'End Date'),
+          0
+        ),
+  0
+  );
+
+['Year' ] = S: 
+    IF (TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End Date')-21916,'\M') @= 'DEC', 
+        STR(NUMBR(TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End Date')-21916,'\Y')) + 1,4,0)
+    ,
+        TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End Date')-21916,'\Y'));
+
+['Period' ] = S: 
+    TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End Date')-21916,'\M');
+
+['Operating Days in Period'] = N: 
+  IF (DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)') > 10,
+    ['End Date'] - ['Start Date'],
+    0);
+
+['ALBD'] = N: 
+  IF (
+    DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary') @= 'DRYDOCK' % 
+    DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary') @= 'OPEN-PREP' % 
+    DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary') @= 'CASINO CLOSED' %
+    DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary') @= 'SET-UP', 
+      STET,
+      ['Operating Days in Period'] * 
+      DB(
+          'rf_Rev_Ship_Info',
+          !cccdShip,
+          TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End of Period Date')-21916,'\Y'),
+          TIMST(DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'End of Period Date')-21916,'\M'),
+          'ALB')
+  );
+
+['PCD'] = N: ['PAX Count']* ['Operating Days in Period' ];
+
+['PAX Count'] = N: IF (DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Operating Days in Period') <> 0,
+                                  DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Pax Count' ),0);
+
+FEEDERS;
+[{'Budget', 'Forecast'}, 'Start Date'] => ['End Date'], ['End of Period Date'], ['ALBD'], ['PCD'], ['Operating Days in Period'], ['PAX Count'], ['Year'], ['Period'];
+[{'Budget', 'Forecast'}, 'Start Date'] => DB('cccdRev_Info_Time', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), 'Year', !cccdFinPeriods, !cccdShip, !cccdRev_Index, !cccdRev_Info_FinPeriod_Msr );

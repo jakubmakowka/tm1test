@@ -1,0 +1,15 @@
+['QueryAddress'] = S:
+IF ( DB ( 'cccdAgent', !cccdAgentID, 'QuerySourceDB' ) @= 'EBS',
+     DB('}cccdControls', 'Value', 'Query Address EBS'),
+IF ( DB ( 'cccdAgent', !cccdAgentID, 'QuerySourceDB' )  @= 'CMASCORP',
+     DB('}cccdControls', 'Value', 'Query Address CMASCORP'),
+IF ( DB ( 'cccdAgent', !cccdAgentID, 'QuerySourceDB' )  @= 'BIS2',
+     DB('}cccdControls', 'Value', 'Query Address BIS2'),
+CONTINUE
+)));
+
+['QueryCredentialName'] = S:
+IF ( DB ( 'cccdAgent', !cccdAgentID, 'QuerySourceDB' ) @= 'EBS',
+     DB('}cccdControls', 'Value', 'Query Credential Name EBS'),
+CONTINUE
+);

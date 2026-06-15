@@ -1,0 +1,31 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdScenario].[cccdScenario]": "Name",
+			"[cccdShip].[cccdShip]": "CodeName"
+		},
+		"ContextSets": {
+			"[cccdScenario].[cccdScenario]": {
+				"Expression": "{{[cccdScenario].[cccdScenario].MEMBERS}}"
+			},
+			"[cccdShip].[cccdShip]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[cccdYear].[cccdYear]": {
+				"Expression": "{ORDER(EXCEPT([cccdYear].[cccdYear].MEMBERS , {[cccdYear].[cccdYear].[Total Years],[cccdYear].[cccdYear].[2022],[cccdYear].[cccdYear].[2021],[cccdYear].[cccdYear].[2020],[cccdYear].[cccdYear].[2019],[cccdYear].[cccdYear].[2018],[cccdYear].[cccdYear].[2017],[cccdYear].[cccdYear].[2016],[cccdYear].[cccdYear].[2015],[cccdYear].[cccdYear].[2014],[cccdYear].[cccdYear].[2013],[cccdYear].[cccdYear].[2012],[cccdYear].[cccdYear].[2011],[cccdYear].[cccdYear].[2010],[cccdYear].[cccdYear].[2009],[cccdYear].[cccdYear].[2008],[cccdYear].[cccdYear].[2007],[cccdYear].[cccdYear].[2006],[cccdYear].[cccdYear].[2005],[cccdYear].[cccdYear].[2023]}) , [cccdYear].[cccdYear].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , BDESC)}"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdFinPeriods].[cccdFinPeriods]": false,
+			"[cccdRev_Index].[cccdRev_Index]": false,
+			"[cccdRev_Info_FinPeriod_Msr].[cccdRev_Info_FinPeriod_Msr]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

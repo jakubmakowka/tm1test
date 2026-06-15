@@ -1,0 +1,6 @@
+SKIPCHECK;
+
+['OS ADJ', 'FS_RATE'] = N: 1;
+
+FEEDERS;
+

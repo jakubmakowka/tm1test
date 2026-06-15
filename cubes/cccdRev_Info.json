@@ -1,0 +1,34 @@
+{
+	"@type":"Cube",
+	"Name":"cccdRev_Info",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Index')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Info_Msr')"
+		}
+	],
+	"Rules@Code.link":"cccdRev_Info.rules",
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('cccdRev_Info_Msr')"
+	},
+	"Views@Code.links":
+	[
+		"cccdRev_Info.views/All Ships and Voyages.json",
+		"cccdRev_Info.views/Default.json",
+		"cccdRev_Info.views/zzCopyOperatingDays.json",
+		"cccdRev_Info.views/zzCopyOperatingDays_validate.json"
+	]
+}

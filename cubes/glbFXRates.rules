@@ -1,0 +1,24 @@
+SKIPCHECK;
+
+
+['Total Currency'] = 0 ;
+
+['USD', 'RPT_USD'] = N: 1 ;
+['STAT', 'RPT_USD'] = N: 1 ;
+
+# Derive all other RPT currencies relative to USD
+
+#[{'CAD_Rpt', 'EUR_Rpt'}] = N:
+
+#     IF( !bpmCurrency @= SUBST(!bpmFX_Rpt,1 ,3 ),
+#          1
+#     ,
+#          IF( !bpmCurrency@='USD',
+#               1 \  DB('bpmFXRates',SUBST( !bpmFX_Rpt, 1, 3), 'USD_Rpt',!bpmFX_RateType,!bpmFX_CurrencyType,!bpmPeriod)
+#          ,
+#               DB('bpmFXRates',!bpmCurrency, 'USD_Rpt',!bpmFX_RateType,!bpmFX_CurrencyType,!bpmPeriod) *
+#               DB('bpmFXRates','USD', !bpmFX_Rpt,!bpmFX_RateType,!bpmFX_CurrencyType,!bpmPeriod)
+#     ) );
+
+FEEDERS;
+

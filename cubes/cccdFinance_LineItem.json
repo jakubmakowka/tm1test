@@ -1,0 +1,41 @@
+{
+	"@type":"Cube",
+	"Name":"cccdFinance_LineItem",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdCenter')"
+		},
+		{
+			"@id":"Dimensions('cccdAnalysis')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdAccount')"
+		},
+		{
+			"@id":"Dimensions('cccdFinance_LineItem')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')"
+		}
+	],
+	"Rules@Code.link":"cccdFinance_LineItem.rules",
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('cccdPeriod')"
+	},
+	"Views@Code.links":
+	[
+		"cccdFinance_LineItem.views/Default.json",
+		"cccdFinance_LineItem.views/Payroll Line Item Detail.json"
+	]
+}

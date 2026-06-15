@@ -1,0 +1,29 @@
+{
+	"@type":"MDXView",
+	"Name":"zzCopyOperatingDays",
+	"MDX@Code.link":"zzCopyOperatingDays.mdx",
+	"Meta": {
+		"Aliases": {},
+		"ContextSets": {
+			"[cccdScenario].[cccdScenario]": {
+				"IsPublic": true,
+				"SubsetName": "N-level"
+			},
+			"[cccdShip].[cccdShip]": {
+				"IsPublic": true,
+				"SubsetName": "N-level"
+			},
+			"[cccdYear].[cccdYear]": {
+				"IsPublic": true,
+				"SubsetName": "N-level"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdRev_Index].[cccdRev_Index]": false,
+			"[cccdRev_Info_Msr].[cccdRev_Info_Msr]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

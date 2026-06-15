@@ -1,0 +1,18 @@
+{
+	"@type":"Cube",
+	"Name":"cccdAgent",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdAgentID')"
+		},
+		{
+			"@id":"Dimensions('cccdAgentMsr')"
+		}
+	],
+	"Rules@Code.link":"cccdAgent.rules",
+	"Views@Code.links":
+	[
+		"cccdAgent.views/Default.json"
+	]
+}

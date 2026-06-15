@@ -1,0 +1,35 @@
+{
+	"@type":"MDXView",
+	"Name":"zzExport_NonGL_Revenue",
+	"MDX@Code.link":"zzExport_NonGL_Revenue.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdAnalysis].[cccdAnalysis]": "CodeName",
+			"[cccdShip].[cccdShip]": "MEMBER_NAME"
+		},
+		"ContextSets": {
+			"[cccdAnalysis].[cccdAnalysis]": {
+				"Expression": "{[cccdAnalysis].[cccdAnalysis].[0000]}"
+			},
+			"[cccdBook].[cccdBook]": {
+				"Expression": "{[cccdBook].[cccdBook].[Original]}"
+			},
+			"[cccdCenter].[cccdCenter]": {
+				"Expression": "{[cccdCenter].[cccdCenter].[5225]}"
+			},
+			"[cccdScenario].[cccdScenario]": {
+				"Expression": "{[cccdScenario].[cccdScenario].[Actuals]}"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdAccount].[cccdAccount]": false,
+			"[cccdAnalysis].[cccdAnalysis]": false,
+			"[cccdBook].[cccdBook]": false,
+			"[cccdCenter].[cccdCenter]": false,
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

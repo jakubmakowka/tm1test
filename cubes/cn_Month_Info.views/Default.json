@@ -1,0 +1,19 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {},
+		"ContextSets": {
+			"[cn_Month_Info_Msr].[cn_Month_Info_Msr]": {
+				"Expression": "{[cn_Month_Info_Msr].[cn_Month_Info_Msr].MEMBERS}"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdYear].[cccdYear]": false,
+			"[cn_Month_Info_Msr].[cn_Month_Info_Msr]": false
+		}
+	}
+}

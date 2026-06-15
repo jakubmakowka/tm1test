@@ -1,0 +1,30 @@
+{
+	"@type":"Cube",
+	"Name":"glbFXRates",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cmasCurrency')"
+		},
+		{
+			"@id":"Dimensions('glbFXCurrenyType')"
+		},
+		{
+			"@id":"Dimensions('glbFXRptCurrency')"
+		},
+		{
+			"@id":"Dimensions('glbRXRateType')"
+		},
+		{
+			"@id":"Dimensions('cmasYear')"
+		},
+		{
+			"@id":"Dimensions('cmasMonth')"
+		}
+	],
+	"Rules@Code.link":"glbFXRates.rules",
+	"Views@Code.links":
+	[
+		"glbFXRates.views/Default.json"
+	]
+}

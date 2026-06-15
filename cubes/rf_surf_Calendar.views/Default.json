@@ -1,0 +1,14 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {},
+		"ContextSets": {},
+		"ExpandAboves": {
+			"[cmasMonth].[cmasMonth]": false,
+			"[cmasYear].[cmasYear]": false,
+			"[rf_surf_Calendar_Msr].[rf_surf_Calendar_Msr]": false
+		}
+	}
+}

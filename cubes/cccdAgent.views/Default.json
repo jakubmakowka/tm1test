@@ -1,0 +1,21 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdAgentID].[cccdAgentID]": "CodeName"
+		},
+		"ExpandAboves": {
+			"[cccdAgentID].[cccdAgentID]": false,
+			"[cccdAgentMsr].[cccdAgentMsr]": false
+		},
+		"ContextSets": {}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

@@ -1,0 +1,36 @@
+FEEDSTRINGS;
+SKIPCHECK;
+
+[{'207','706'}]=N:STET;
+
+['Financial Period Type'] = S: IF (DB('cccdRev_Info', !cccdScenario, !cccdYear, !cccdShip, !cccdRev_Index, 'Financial Period Type Override' ) @<> '',
+    DB('cccdRev_Info', !cccdScenario, !cccdYear, !cccdShip, !cccdRev_Index, 'Financial Period Type Override' ),
+    ATTRS('cccdShip', !cccdShip, !cccdRev_Info_Msr)
+);
+
+['Operating Days (Number)'] = N: NUMBR(DB('cccdRev_Info', !cccdScenario, !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days')) ;
+
+['Operating Days (Text)'] = S: STR(DB('cccdRev_Info', !cccdScenario, !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Number)'),3,0) | '-Day';
+
+['End Date'] = N: ['Start Date'] + ['Operating Days (Number)'];
+
+FEEDERS;
+[{'Budget', 'Forecast'}, 'Start Date'] => ['End Date'], DB('cccdRev_Info_FinPeriod', !cccdScenario, !cccdYear, 'Total Financial Periods', !cccdShip, !cccdRev_Index, 'Start Date');
+
+[{'Budget', 'Forecast'}, 'Operating Days'] => ['Operating Days (Number)'];
+
+# [{'Budget', 'Forecast'}, {'PortOfDep','Operating Days','Charter','Currency','Itinerary', 'Start Date'} ] =>
+#      DB('cccdRev_Analysis', !cccdScenario,
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Currency'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Text)'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'PortOfDep'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Charter'),
+#                             !cccdShip,
+#                              'No Rev_Game',
+#                             !cccdRev_Index,
+#                              'Feeder Years',
+#                              'Year',
+#                              'Operating Days'
+#                              );
+

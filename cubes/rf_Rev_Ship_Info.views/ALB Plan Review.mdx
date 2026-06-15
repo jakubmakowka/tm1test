@@ -1,0 +1,1 @@
+SELECT {TM1SubsetAll([rf_Rev_Ship_Info_Msr])}*{[cccdYear].[cccdYear].[2023],[cccdYear].[cccdYear].[2024]} ON 0, {TM1SubsetToSet([cccdShip].[cccdShip],"N-level-Desc with Total","public")}*{[cccdPeriod].[cccdPeriod].[HasData^Dec]} ON 1 FROM [rf_Rev_Ship_Info]

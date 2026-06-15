@@ -1,0 +1,15 @@
+{
+	"@type":"Cube",
+	"Name":"cn_surf_dates",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cn_dates_msr')"
+		}
+	],
+	"Rules@Code.link":"cn_surf_dates.rules",
+	"Views@Code.links":[]
+}

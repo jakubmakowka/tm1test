@@ -1,0 +1,69 @@
+{
+	"@type":"Cube",
+	"Name":"cmasOperatingSegmentAnalysis",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cmasOperatingSegment')"
+		},
+		{
+			"@id":"Dimensions('cmasPORT_OF_DEPARTURE')"
+		},
+		{
+			"@id":"Dimensions('cmasCHARTER_NAME')"
+		},
+		{
+			"@id":"Dimensions('cmasITINERARY')"
+		},
+		{
+			"@id":"Dimensions('cmasRev_Operating_Days')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')"
+		},
+		{
+			"@id":"Dimensions('cmasCurrency')"
+		},
+		{
+			"@id":"Dimensions('cmasScenario')"
+		},
+		{
+			"@id":"Dimensions('cmasBook')"
+		},
+		{
+			"@id":"Dimensions('cmasYear')"
+		},
+		{
+			"@id":"Dimensions('cmasMonth')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')"
+		}
+	],
+	"Rules@Code.link":"cmasOperatingSegmentAnalysis.rules",
+	"Views@Code.links":
+	[
+		"cmasOperatingSegmentAnalysis.views/COS_AID_IBC AJD FX ENTRY.json",
+		"cmasOperatingSegmentAnalysis.views/COS_AID_IBRO ADJ ENTRY.json",
+		"cmasOperatingSegmentAnalysis.views/Default.json",
+		"cmasOperatingSegmentAnalysis.views/Jackpot Digital (AUD).json",
+		"cmasOperatingSegmentAnalysis.views/Jackpot Digital (EUR).json",
+		"cmasOperatingSegmentAnalysis.views/Jackpot Digital (GBP).json",
+		"cmasOperatingSegmentAnalysis.views/Jackpot Digital (USD).json",
+		"cmasOperatingSegmentAnalysis.views/NA Brand.json",
+		"cmasOperatingSegmentAnalysis.views/PCD ALBD.json",
+		"cmasOperatingSegmentAnalysis.views/PCD Detail.json",
+		"cmasOperatingSegmentAnalysis.views/Plan N Go (EUR).json",
+		"cmasOperatingSegmentAnalysis.views/Play N Go (EUR).json",
+		"cmasOperatingSegmentAnalysis.views/Play N Go (USD).json",
+		"cmasOperatingSegmentAnalysis.views/zzClear.json",
+		"cmasOperatingSegmentAnalysis.views/zzDelete_OutsideTotalVoyage.json",
+		"cmasOperatingSegmentAnalysis.views/Conquest SURF data compare.json",
+		"cmasOperatingSegmentAnalysis.views/GCA.json",
+		"cmasOperatingSegmentAnalysis.views/March25 SURF Data Test.json",
+		"cmasOperatingSegmentAnalysis.views/zzTBD_ExportALBD.json"
+	]
+}

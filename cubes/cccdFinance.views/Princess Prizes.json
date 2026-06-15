@@ -1,0 +1,43 @@
+{
+	"@type":"MDXView",
+	"Name":"Princess Prizes",
+	"MDX@Code.link":"Princess Prizes.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdAccount].[cccdAccount]": "CodeName",
+			"[cccdCenter].[cccdCenter]": "CodeName",
+			"[cccdShip].[cccdShip]": "CodeName"
+		},
+		"ContextSets": {
+			"[cccdBook].[cccdBook]": {
+				"Expression": "{TM1SubsetAll([cccdBook])}"
+			},
+			"[cccdCenter].[cccdCenter]": {
+				"Expression": "{[cccdCenter].[cccdCenter].[All Centers], [cccdCenter].[cccdCenter].[0000], [cccdCenter].[cccdCenter].[1615], [cccdCenter].[cccdCenter].[1930], [cccdCenter].[cccdCenter].[2815], [cccdCenter].[cccdCenter].[5210], [cccdCenter].[cccdCenter].[5225], [cccdCenter].[cccdCenter].[5300], [cccdCenter].[cccdCenter].[Orphan], [cccdCenter].[cccdCenter].[1215], [cccdCenter].[cccdCenter].[1225], [cccdCenter].[cccdCenter].[1505], [cccdCenter].[cccdCenter].[1510], [cccdCenter].[cccdCenter].[1555], [cccdCenter].[cccdCenter].[1570], [cccdCenter].[cccdCenter].[1590], [cccdCenter].[cccdCenter].[1620], [cccdCenter].[cccdCenter].[1700], [cccdCenter].[cccdCenter].[1721], [cccdCenter].[cccdCenter].[1800], [cccdCenter].[cccdCenter].[1802], [cccdCenter].[cccdCenter].[1815], [cccdCenter].[cccdCenter].[1820], [cccdCenter].[cccdCenter].[1910], [cccdCenter].[cccdCenter].[1920], [cccdCenter].[cccdCenter].[2000], [cccdCenter].[cccdCenter].[2015], [cccdCenter].[cccdCenter].[2100], [cccdCenter].[cccdCenter].[2125], [cccdCenter].[cccdCenter].[2200], [cccdCenter].[cccdCenter].[2255], [cccdCenter].[cccdCenter].[2340], [cccdCenter].[cccdCenter].[2380], [cccdCenter].[cccdCenter].[2392], [cccdCenter].[cccdCenter].[2399], [cccdCenter].[cccdCenter].[2500], [cccdCenter].[cccdCenter].[2600], [cccdCenter].[cccdCenter].[2615], [cccdCenter].[cccdCenter].[2720], [cccdCenter].[cccdCenter].[2800], [cccdCenter].[cccdCenter].[2803], [cccdCenter].[cccdCenter].[2805], [cccdCenter].[cccdCenter].[2808], [cccdCenter].[cccdCenter].[2810], [cccdCenter].[cccdCenter].[2909], [cccdCenter].[cccdCenter].[5000], [cccdCenter].[cccdCenter].[5005], [cccdCenter].[cccdCenter].[5100], [cccdCenter].[cccdCenter].[5200], [cccdCenter].[cccdCenter].[5205], [cccdCenter].[cccdCenter].[5220], [cccdCenter].[cccdCenter].[5245], [cccdCenter].[cccdCenter].[5250], [cccdCenter].[cccdCenter].[5255], [cccdCenter].[cccdCenter].[5265], [cccdCenter].[cccdCenter].[5270], [cccdCenter].[cccdCenter].[5275], [cccdCenter].[cccdCenter].[5280], [cccdCenter].[cccdCenter].[5290], [cccdCenter].[cccdCenter].[5305], [cccdCenter].[cccdCenter].[5307], [cccdCenter].[cccdCenter].[5310], [cccdCenter].[cccdCenter].[5335], [cccdCenter].[cccdCenter].[5350], [cccdCenter].[cccdCenter].[5420], [cccdCenter].[cccdCenter].[T]}"
+			},
+			"[cccdPeriod].[cccdPeriod]": {
+				"Expression": "{[cccdPeriod].[cccdPeriod].[Nov YTD], [cccdPeriod].[cccdPeriod].[Dec], [cccdPeriod].[cccdPeriod].[Jan], [cccdPeriod].[cccdPeriod].[Feb], [cccdPeriod].[cccdPeriod].[Mar], [cccdPeriod].[cccdPeriod].[Apr], [cccdPeriod].[cccdPeriod].[May], [cccdPeriod].[cccdPeriod].[Jun], [cccdPeriod].[cccdPeriod].[Jul], [cccdPeriod].[cccdPeriod].[Aug], [cccdPeriod].[cccdPeriod].[Sep], [cccdPeriod].[cccdPeriod].[Oct], [cccdPeriod].[cccdPeriod].[Nov]}"
+			},
+			"[cccdScenario].[cccdScenario]": {
+				"Expression": "{[cccdScenario].[cccdScenario].[Actuals], [cccdScenario].[cccdScenario].[Forecast]}"
+			},
+			"[cccdShip].[cccdShip]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[cccdYear].[cccdYear]": {
+				"Expression": "{[cccdYear].[cccdYear].[2022], [cccdYear].[cccdYear].[2021], [cccdYear].[cccdYear].[2020], [cccdYear].[cccdYear].[2019], [cccdYear].[cccdYear].[2018]}"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdAccount].[cccdAccount]": false,
+			"[cccdAnalysis].[cccdAnalysis]": false,
+			"[cccdBook].[cccdBook]": false,
+			"[cccdCenter].[cccdCenter]": false,
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

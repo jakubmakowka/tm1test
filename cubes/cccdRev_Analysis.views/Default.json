@@ -1,0 +1,175 @@
+{
+	"@type":"NativeView",
+	"Name":"Default",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')"
+				},
+				"Expression":"{[cccdPeriod].[cccdPeriod].[Nov YTD], [cccdPeriod].[cccdPeriod].[Dec], [cccdPeriod].[cccdPeriod].[Jan], [cccdPeriod].[cccdPeriod].[Feb], [cccdPeriod].[cccdPeriod].[Mar], [cccdPeriod].[cccdPeriod].[Apr], [cccdPeriod].[cccdPeriod].[May], [cccdPeriod].[cccdPeriod].[Jun], [cccdPeriod].[cccdPeriod].[Jul], [cccdPeriod].[cccdPeriod].[Aug], [cccdPeriod].[cccdPeriod].[Sep], [cccdPeriod].[cccdPeriod].[Oct], [cccdPeriod].[cccdPeriod].[Nov]}"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{[cccdShip].[cccdShip].[All Locs], [cccdShip].[cccdShip].[All Ships], [cccdShip].[cccdShip].[G/L Brands], [cccdShip].[cccdShip].[P&O Australia], [cccdShip].[cccdShip].[P&O UK], [cccdShip].[cccdShip].[Ocean Village], [cccdShip].[cccdShip].[Carnival Cruise Lines], [cccdShip].[cccdShip].[Seabourn], [cccdShip].[cccdShip].[Holland America], [cccdShip].[cccdShip].[Cunard], [cccdShip].[cccdShip].[Princess Cruises], [cccdShip].[cccdShip].[Shoreside], [cccdShip].[cccdShip].[Non-G/L Brands], [cccdShip].[cccdShip].[AIDA], [cccdShip].[cccdShip].[Iberocruceros], [cccdShip].[cccdShip].[Costa Crociere], [cccdShip].[cccdShip].[Costa], [cccdShip].[cccdShip].[Costa Asia]}"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')"
+				},
+				"Expression":"{[cccdCurrency].[cccdCurrency].[Total USD], [cccdCurrency].[cccdCurrency].[USD], [cccdCurrency].[cccdCurrency].[GBP], [cccdCurrency].[cccdCurrency].[AUD], [cccdCurrency].[cccdCurrency].[EUR]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('Total USD')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Operating_Days')/Hierarchies('cccdRev_Operating_Days')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Operating_Days')/Hierarchies('cccdRev_Operating_Days')/Elements('All Operating Days')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdRev_Itinerary')/Hierarchies('cccdRev_Itinerary')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Itinerary')/Hierarchies('cccdRev_Itinerary')/Elements('All Itineraries')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_PortOfDep')/Hierarchies('cccdRev_PortOfDep')"
+				},
+				"Expression":"{TM1SubsetAll([cccdRev_PortOfDep])}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_PortOfDep')/Hierarchies('cccdRev_PortOfDep')/Elements('All Ports')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')"
+				},
+				"Expression":"{TM1SubsetAll([cccdRev_Charter])}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('ALL Charters')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Game')/Hierarchies('cccdRev_Game')"
+				},
+				"Expression":"{[cccdRev_Game].[cccdRev_Game].[Total Games], [cccdRev_Game].[cccdRev_Game].[Table Games], [cccdRev_Game].[cccdRev_Game].[Slots], [cccdRev_Game].[cccdRev_Game].[Tournaments], [cccdRev_Game].[cccdRev_Game].[Poker], [cccdRev_Game].[cccdRev_Game].[Arcade Games], [cccdRev_Game].[cccdRev_Game].[Bingo], [cccdRev_Game].[cccdRev_Game].[Other], [cccdRev_Game].[cccdRev_Game].[No Rev_Game]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Game')/Hierarchies('cccdRev_Game')/Elements('Total Games')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Index')/Hierarchies('cccdRev_Index')"
+				},
+				"Expression":"{[cccdRev_Index].[cccdRev_Index].[Total Items], [cccdRev_Index].[cccdRev_Index].[1], [cccdRev_Index].[cccdRev_Index].[2], [cccdRev_Index].[cccdRev_Index].[3], [cccdRev_Index].[cccdRev_Index].[4], [cccdRev_Index].[cccdRev_Index].[5], [cccdRev_Index].[cccdRev_Index].[6], [cccdRev_Index].[cccdRev_Index].[7], [cccdRev_Index].[cccdRev_Index].[8], [cccdRev_Index].[cccdRev_Index].[9], [cccdRev_Index].[cccdRev_Index].[10], [cccdRev_Index].[cccdRev_Index].[11], [cccdRev_Index].[cccdRev_Index].[12], [cccdRev_Index].[cccdRev_Index].[13], [cccdRev_Index].[cccdRev_Index].[14], [cccdRev_Index].[cccdRev_Index].[15], [cccdRev_Index].[cccdRev_Index].[16], [cccdRev_Index].[cccdRev_Index].[17], [cccdRev_Index].[cccdRev_Index].[18], [cccdRev_Index].[cccdRev_Index].[19], [cccdRev_Index].[cccdRev_Index].[20], [cccdRev_Index].[cccdRev_Index].[21], [cccdRev_Index].[cccdRev_Index].[22], [cccdRev_Index].[cccdRev_Index].[23], [cccdRev_Index].[cccdRev_Index].[24], [cccdRev_Index].[cccdRev_Index].[25], [cccdRev_Index].[cccdRev_Index].[26], [cccdRev_Index].[cccdRev_Index].[27], [cccdRev_Index].[cccdRev_Index].[28], [cccdRev_Index].[cccdRev_Index].[29], [cccdRev_Index].[cccdRev_Index].[30], [cccdRev_Index].[cccdRev_Index].[31], [cccdRev_Index].[cccdRev_Index].[32], [cccdRev_Index].[cccdRev_Index].[33], [cccdRev_Index].[cccdRev_Index].[34], [cccdRev_Index].[cccdRev_Index].[35], [cccdRev_Index].[cccdRev_Index].[36], [cccdRev_Index].[cccdRev_Index].[37], [cccdRev_Index].[cccdRev_Index].[38], [cccdRev_Index].[cccdRev_Index].[39], [cccdRev_Index].[cccdRev_Index].[40], [cccdRev_Index].[cccdRev_Index].[41], [cccdRev_Index].[cccdRev_Index].[42], [cccdRev_Index].[cccdRev_Index].[43], [cccdRev_Index].[cccdRev_Index].[44], [cccdRev_Index].[cccdRev_Index].[45], [cccdRev_Index].[cccdRev_Index].[46], [cccdRev_Index].[cccdRev_Index].[47], [cccdRev_Index].[cccdRev_Index].[48], [cccdRev_Index].[cccdRev_Index].[49], [cccdRev_Index].[cccdRev_Index].[50], [cccdRev_Index].[cccdRev_Index].[51], [cccdRev_Index].[cccdRev_Index].[52], [cccdRev_Index].[cccdRev_Index].[53], [cccdRev_Index].[cccdRev_Index].[54], [cccdRev_Index].[cccdRev_Index].[55], [cccdRev_Index].[cccdRev_Index].[56], [cccdRev_Index].[cccdRev_Index].[57], [cccdRev_Index].[cccdRev_Index].[58], [cccdRev_Index].[cccdRev_Index].[59], [cccdRev_Index].[cccdRev_Index].[60], [cccdRev_Index].[cccdRev_Index].[61], [cccdRev_Index].[cccdRev_Index].[62], [cccdRev_Index].[cccdRev_Index].[63], [cccdRev_Index].[cccdRev_Index].[64], [cccdRev_Index].[cccdRev_Index].[65], [cccdRev_Index].[cccdRev_Index].[66], [cccdRev_Index].[cccdRev_Index].[67], [cccdRev_Index].[cccdRev_Index].[68], [cccdRev_Index].[cccdRev_Index].[69], [cccdRev_Index].[cccdRev_Index].[70], [cccdRev_Index].[cccdRev_Index].[71], [cccdRev_Index].[cccdRev_Index].[72], [cccdRev_Index].[cccdRev_Index].[73], [cccdRev_Index].[cccdRev_Index].[74], [cccdRev_Index].[cccdRev_Index].[75], [cccdRev_Index].[cccdRev_Index].[76], [cccdRev_Index].[cccdRev_Index].[77], [cccdRev_Index].[cccdRev_Index].[78], [cccdRev_Index].[cccdRev_Index].[79], [cccdRev_Index].[cccdRev_Index].[80], [cccdRev_Index].[cccdRev_Index].[81], [cccdRev_Index].[cccdRev_Index].[82], [cccdRev_Index].[cccdRev_Index].[83], [cccdRev_Index].[cccdRev_Index].[84], [cccdRev_Index].[cccdRev_Index].[85], [cccdRev_Index].[cccdRev_Index].[86], [cccdRev_Index].[cccdRev_Index].[87], [cccdRev_Index].[cccdRev_Index].[88], [cccdRev_Index].[cccdRev_Index].[89], [cccdRev_Index].[cccdRev_Index].[90], [cccdRev_Index].[cccdRev_Index].[91], [cccdRev_Index].[cccdRev_Index].[92], [cccdRev_Index].[cccdRev_Index].[93], [cccdRev_Index].[cccdRev_Index].[94], [cccdRev_Index].[cccdRev_Index].[95], [cccdRev_Index].[cccdRev_Index].[96], [cccdRev_Index].[cccdRev_Index].[97], [cccdRev_Index].[cccdRev_Index].[98], [cccdRev_Index].[cccdRev_Index].[99], [cccdRev_Index].[cccdRev_Index].[100], [cccdRev_Index].[cccdRev_Index].[101], [cccdRev_Index].[cccdRev_Index].[102], [cccdRev_Index].[cccdRev_Index].[103], [cccdRev_Index].[cccdRev_Index].[104], [cccdRev_Index].[cccdRev_Index].[105], [cccdRev_Index].[cccdRev_Index].[106], [cccdRev_Index].[cccdRev_Index].[107], [cccdRev_Index].[cccdRev_Index].[108], [cccdRev_Index].[cccdRev_Index].[109], [cccdRev_Index].[cccdRev_Index].[110], [cccdRev_Index].[cccdRev_Index].[111], [cccdRev_Index].[cccdRev_Index].[112], [cccdRev_Index].[cccdRev_Index].[113], [cccdRev_Index].[cccdRev_Index].[114], [cccdRev_Index].[cccdRev_Index].[115], [cccdRev_Index].[cccdRev_Index].[116], [cccdRev_Index].[cccdRev_Index].[117], [cccdRev_Index].[cccdRev_Index].[118], [cccdRev_Index].[cccdRev_Index].[119], [cccdRev_Index].[cccdRev_Index].[120], [cccdRev_Index].[cccdRev_Index].[121], [cccdRev_Index].[cccdRev_Index].[122], [cccdRev_Index].[cccdRev_Index].[123], [cccdRev_Index].[cccdRev_Index].[124], [cccdRev_Index].[cccdRev_Index].[125], [cccdRev_Index].[cccdRev_Index].[126], [cccdRev_Index].[cccdRev_Index].[127], [cccdRev_Index].[cccdRev_Index].[128], [cccdRev_Index].[cccdRev_Index].[129], [cccdRev_Index].[cccdRev_Index].[130], [cccdRev_Index].[cccdRev_Index].[131], [cccdRev_Index].[cccdRev_Index].[132], [cccdRev_Index].[cccdRev_Index].[133], [cccdRev_Index].[cccdRev_Index].[134], [cccdRev_Index].[cccdRev_Index].[135], [cccdRev_Index].[cccdRev_Index].[136], [cccdRev_Index].[cccdRev_Index].[137], [cccdRev_Index].[cccdRev_Index].[138], [cccdRev_Index].[cccdRev_Index].[139], [cccdRev_Index].[cccdRev_Index].[140], [cccdRev_Index].[cccdRev_Index].[141], [cccdRev_Index].[cccdRev_Index].[142], [cccdRev_Index].[cccdRev_Index].[143], [cccdRev_Index].[cccdRev_Index].[144], [cccdRev_Index].[cccdRev_Index].[145], [cccdRev_Index].[cccdRev_Index].[146], [cccdRev_Index].[cccdRev_Index].[147], [cccdRev_Index].[cccdRev_Index].[148], [cccdRev_Index].[cccdRev_Index].[149], [cccdRev_Index].[cccdRev_Index].[150], [cccdRev_Index].[cccdRev_Index].[No Rev_Index]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Index')/Hierarchies('cccdRev_Index')/Elements('Total Items')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')"
+				},
+				"Expression":"{[cccdYear].[cccdYear].[2027]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2027')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')"
+				},
+				"Expression":"{TM1SubsetAll([cccdRev_Analysis_Msr])}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('WIN')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')"
+				},
+				"Expression":"{[cccdScenario].[cccdScenario].[Budget], [cccdScenario].[cccdScenario].[Forecast]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Budget')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":true,
+	"SuppressEmptyRows":true,
+	"FormatString":"",
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

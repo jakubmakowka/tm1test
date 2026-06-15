@@ -1,0 +1,66 @@
+{
+	"@type":"Cube",
+	"Name":"cccdFinance",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdBook')"
+		},
+		{
+			"@id":"Dimensions('cccdCenter')"
+		},
+		{
+			"@id":"Dimensions('cccdAnalysis')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdAccount')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')"
+		}
+	],
+	"Rules@Code.link":"cccdFinance.rules",
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('cccdPeriod')"
+	},
+	"Views@Code.links":
+	[
+		"cccdFinance.views/2.1 Native.json",
+		"cccdFinance.views/Decommissioned Ships.json",
+		"cccdFinance.views/Default.json",
+		"cccdFinance.views/FP&A_Decom_Ships.json",
+		"cccdFinance.views/FP&A_Orphan_Accounts.json",
+		"cccdFinance.views/FP&A_Orphan_Analysis.json",
+		"cccdFinance.views/FP&A_Orphan_Centers.json",
+		"cccdFinance.views/FP&A_Orphan_Ships.json",
+		"cccdFinance.views/FP&A Bad Debt.json",
+		"cccdFinance.views/Oracle Load.json",
+		"cccdFinance.views/PCD ALBD.json",
+		"cccdFinance.views/PCD by Ship.json",
+		"cccdFinance.views/zzAlloc.json",
+		"cccdFinance.views/zzCOS_AID_IBC_GL_Lvl0.json",
+		"cccdFinance.views/zzRWG.json",
+		"cccdFinance.views/zzZero.json",
+		"cccdFinance.views/2.1 MDX.json",
+		"cccdFinance.views/2.1 VIEW.json",
+		"cccdFinance.views/Princess Prizes.json",
+		"cccdFinance.views/X_FP&A_0000_Centers.json",
+		"cccdFinance.views/X_FP&A_Orphan_Accounts.json",
+		"cccdFinance.views/X_FP&A_Orphan_Analysis.json",
+		"cccdFinance.views/X_FP&A_Orphan_Center.json",
+		"cccdFinance.views/X_FP&A_Orphan_Ships.json",
+		"cccdFinance.views/X_FP&A_Ships_Decommissioned.json",
+		"cccdFinance.views/zzExport_NonGL_Revenue.json",
+		"cccdFinance.views/zzWinnieMoveData.json"
+	]
+}

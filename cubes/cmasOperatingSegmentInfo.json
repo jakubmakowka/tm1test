@@ -1,0 +1,21 @@
+{
+	"@type":"Cube",
+	"Name":"cmasOperatingSegmentInfo",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cmasOperatingSegment')"
+		},
+		{
+			"@id":"Dimensions('cmasOperatingSegmentMsr')"
+		}
+	],
+	"Rules@Code.link":"cmasOperatingSegmentInfo.rules",
+	"Views@Code.links":
+	[
+		"cmasOperatingSegmentInfo.views/Default.json",
+		"cmasOperatingSegmentInfo.views/Research.json",
+		"cmasOperatingSegmentInfo.views/Sample.json",
+		"cmasOperatingSegmentInfo.views/ALBD-PCD Validation.json"
+	]
+}

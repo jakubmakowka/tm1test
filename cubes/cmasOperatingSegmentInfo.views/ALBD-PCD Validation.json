@@ -1,0 +1,13 @@
+{
+	"@type":"MDXView",
+	"Name":"ALBD-PCD Validation",
+	"MDX@Code.link":"ALBD-PCD Validation.mdx",
+	"Meta": {
+		"Aliases": {},
+		"ContextSets": {},
+		"ExpandAboves": {
+			"[cmasOperatingSegmentMsr].[cmasOperatingSegmentMsr]": false,
+			"[cmasOperatingSegment].[cmasOperatingSegment]": false
+		}
+	}
+}

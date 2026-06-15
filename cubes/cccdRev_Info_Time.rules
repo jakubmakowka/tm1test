@@ -1,0 +1,36 @@
+FEEDSTRINGS;
+SKIPCHECK;
+
+[] = N:
+  IF (!cccdYear @= DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Year') &
+        !cccdPeriod @= DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Period'), 
+      DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, !cccdRev_Info_FinPeriod_Msr)
+  ,
+      STET
+  );
+
+[] = S:
+  IF (!cccdYear @= DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Year') &
+        !cccdPeriod @= DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, 'Period'), 
+      DB('cccdRev_Info_FinPeriod', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdFinPeriods, !cccdShip, !cccdRev_Index, !cccdRev_Info_FinPeriod_Msr)
+  ,
+      STET
+  );
+ 
+FEEDERS;
+[{'Budget', 'Forecast'}, 'Start Date'] => ['End Date'], ['End of Period Date'], ['ALBD'], ['PCD'], ['Operating Days in Period'], ['PAX Count'];
+
+# [{'Budget', 'Forecast'}, 'Start Date'] =>      DB('cccdRev_Analysis', 
+#                               !cccdScenario,
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Currency'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Operating Days (Text)'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Itinerary'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'PortOfDep'),
+#                              DB('cccdRev_Info', !cccdScenario,  !cccdyear, !cccdShip, !cccdRev_Index, 'Charter'),
+#                             !cccdShip,
+#                              'No Rev_Game',
+#                             !cccdRev_Index,
+#                              !cccdYear,
+#                              !cccdPeriod,
+#                              'Operating Days'
+#                              );

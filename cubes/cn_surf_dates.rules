@@ -1,0 +1,5 @@
+[ 'Serial Date' ] = C:0;
+
+
+[ 'Serial Date' ] = N: IF(  DB ( 'cn_surf_dates', !cccdShip, 'SURF Go Live Date' ) @<> '' ,  DAYNO ( DB ( 'cn_surf_dates', !cccdShip, 'SURF Go Live Date' )  ) + 21916  , 0 );
+

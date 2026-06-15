@@ -1,0 +1,17 @@
+{
+	"@type":"MDXView",
+	"Name":"ALB Plan Review",
+	"MDX@Code.link":"ALB Plan Review.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdShip].[cccdShip]": "CodeName"
+		},
+		"ContextSets": {},
+		"ExpandAboves": {
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false,
+			"[rf_Rev_Ship_Info_Msr].[rf_Rev_Ship_Info_Msr]": false
+		}
+	}
+}

@@ -1,0 +1,115 @@
+{
+	"@type":"NativeView",
+	"Name":"zzRWG",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')"
+				},
+				"Alias":"Name",
+				"Expression":"{[cccdScenario].[cccdScenario].[Actuals],[cccdScenario].[cccdScenario].[Forecast 1]}"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')"
+				},
+				"Expression":"{[cccdPeriod].[cccdPeriod].[Nov YTD], [cccdPeriod].[cccdPeriod].[Dec], [cccdPeriod].[cccdPeriod].[Jan], [cccdPeriod].[cccdPeriod].[Feb], [cccdPeriod].[cccdPeriod].[Mar], [cccdPeriod].[cccdPeriod].[Apr], [cccdPeriod].[cccdPeriod].[May], [cccdPeriod].[cccdPeriod].[Jun], [cccdPeriod].[cccdPeriod].[Jul], [cccdPeriod].[cccdPeriod].[Aug], [cccdPeriod].[cccdPeriod].[Sep], [cccdPeriod].[cccdPeriod].[Oct], [cccdPeriod].[cccdPeriod].[Nov]}"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{[cccdCenter].[cccdCenter].[All Centers],[cccdCenter].[cccdCenter].[0000],[cccdCenter].[cccdCenter].[1615],[cccdCenter].[cccdCenter].[1930],[cccdCenter].[cccdCenter].[2815],[cccdCenter].[cccdCenter].[5210],[cccdCenter].[cccdCenter].[5225],[cccdCenter].[cccdCenter].[5300],[cccdCenter].[cccdCenter].[Orphan],[cccdCenter].[cccdCenter].[1215],[cccdCenter].[cccdCenter].[1225],[cccdCenter].[cccdCenter].[1505],[cccdCenter].[cccdCenter].[1510],[cccdCenter].[cccdCenter].[1555],[cccdCenter].[cccdCenter].[1570],[cccdCenter].[cccdCenter].[1590],[cccdCenter].[cccdCenter].[1620],[cccdCenter].[cccdCenter].[1700],[cccdCenter].[cccdCenter].[1721],[cccdCenter].[cccdCenter].[1800],[cccdCenter].[cccdCenter].[1802],[cccdCenter].[cccdCenter].[1815],[cccdCenter].[cccdCenter].[1820],[cccdCenter].[cccdCenter].[1910],[cccdCenter].[cccdCenter].[1920],[cccdCenter].[cccdCenter].[2000],[cccdCenter].[cccdCenter].[2015],[cccdCenter].[cccdCenter].[2100],[cccdCenter].[cccdCenter].[2125],[cccdCenter].[cccdCenter].[2200],[cccdCenter].[cccdCenter].[2255],[cccdCenter].[cccdCenter].[2340],[cccdCenter].[cccdCenter].[2380],[cccdCenter].[cccdCenter].[2392],[cccdCenter].[cccdCenter].[2399],[cccdCenter].[cccdCenter].[2500],[cccdCenter].[cccdCenter].[2600],[cccdCenter].[cccdCenter].[2615],[cccdCenter].[cccdCenter].[2720],[cccdCenter].[cccdCenter].[2800],[cccdCenter].[cccdCenter].[2803],[cccdCenter].[cccdCenter].[2805],[cccdCenter].[cccdCenter].[2808],[cccdCenter].[cccdCenter].[2810],[cccdCenter].[cccdCenter].[2909],[cccdCenter].[cccdCenter].[5000],[cccdCenter].[cccdCenter].[5005],[cccdCenter].[cccdCenter].[5100],[cccdCenter].[cccdCenter].[5200],[cccdCenter].[cccdCenter].[5205],[cccdCenter].[cccdCenter].[5220],[cccdCenter].[cccdCenter].[5245],[cccdCenter].[cccdCenter].[5250],[cccdCenter].[cccdCenter].[5255],[cccdCenter].[cccdCenter].[5265],[cccdCenter].[cccdCenter].[5270],[cccdCenter].[cccdCenter].[5275],[cccdCenter].[cccdCenter].[5280],[cccdCenter].[cccdCenter].[5290],[cccdCenter].[cccdCenter].[5305],[cccdCenter].[cccdCenter].[5307],[cccdCenter].[cccdCenter].[5310],[cccdCenter].[cccdCenter].[5335],[cccdCenter].[cccdCenter].[5350],[cccdCenter].[cccdCenter].[5420],[cccdCenter].[cccdCenter].[T]}"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([cccdShip].[cccdShip]) , 0)}}"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{[cccdAnalysis].[cccdAnalysis].[0000]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('0000')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2025')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')"
+				},
+				"Alias":"CodeName",
+				"Expression":"{[cccdAccount].[cccdAccount].[Total Gross Revenues^Slots^422010]}"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')/Elements('422010')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('cccdBook')/Hierarchies('cccdBook')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdBook')/Hierarchies('cccdBook')/Elements('Original')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":true,
+	"SuppressEmptyRows":true,
+	"FormatString":"",
+	"ViewExtractSkipRuleValues": true,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

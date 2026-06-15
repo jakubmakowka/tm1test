@@ -1,0 +1,495 @@
+{
+	"@type":"NativeView",
+	"Name":"Payroll Line Item Detail",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')"
+				},
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Nov YTD')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Dec')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Jan')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Feb')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Mar')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Apr')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('May')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Jun')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Jul')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Aug')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Sep')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Oct')"
+					},
+					{
+						"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Nov')"
+					}
+				]
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')"
+				},
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Budget')"
+					}
+				]
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')"
+				},
+				"Alias":"CodeName",
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('All Ships')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('P&O Australia')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('P&O UK')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Ocean Village')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Carnival Cruise Lines')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Seabourn')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Holland America')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Cunard')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Princess Cruises')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Shoreside')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('AIDA')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Iberocruceros')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Costa')"
+					},
+					{
+						"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('Costa Asia')"
+					}
+				]
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')"
+				},
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Total Line Items')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 1')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 2')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 3')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 4')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 5')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 6')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 7')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 8')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 9')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 10')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 11')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 12')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 13')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 14')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 15')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 16')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 17')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 18')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 19')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 20')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 21')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 22')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 23')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 24')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 25')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 26')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 27')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 28')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 29')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 30')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 31')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 32')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 33')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 34')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 35')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 36')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 37')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 38')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 39')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 40')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 41')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 42')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 43')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 44')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 45')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 46')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 47')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 48')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 49')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 50')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 51')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 52')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 53')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 54')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 55')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 56')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 57')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 58')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 59')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 60')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 61')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 62')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 63')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 64')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 65')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 66')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 67')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 68')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 69')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 70')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 71')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 72')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 73')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 74')"
+					},
+					{
+						"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')/Elements('Line 75')"
+					}
+				]
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')"
+				},
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('All Centers')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('0000')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('2815')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('5225')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('Orphan')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('5300')"
+					},
+					{
+						"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('1215')"
+					}
+				]
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdCenter')/Hierarchies('cccdCenter')/Elements('All Centers')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')"
+				},
+				"Elements":
+				[
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('Total Analysis')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('0000')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('3201')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('3203')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('3300')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('7491')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('7876')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('7880')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('7881')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('Orphan')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('7645')"
+					},
+					{
+						"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('2550')"
+					}
+				]
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdAnalysis')/Hierarchies('cccdAnalysis')/Elements('Total Analysis')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')"
+				},
+				"Expression":"TM1SubsetAll([cccdYear])"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2018')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')"
+				},
+				"Alias":"CodeName",
+				"Expression":"TM1SubsetAll([cccdAccount])"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')/Elements('Payroll')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":true,
+	"SuppressEmptyRows":true,
+	"FormatString":"#,##0;(#,##0)"
+}

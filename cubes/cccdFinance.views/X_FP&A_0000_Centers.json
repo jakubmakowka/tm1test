@@ -1,0 +1,35 @@
+{
+	"@type":"MDXView",
+	"Name":"X_FP&A_0000_Centers",
+	"MDX@Code.link":"X_FP&A_0000_Centers.mdx",
+	"Meta": {
+		"Aliases": {
+			"[cccdAccount].[cccdAccount]": "CodeName"
+		},
+		"ContextSets": {
+			"[cccdBook].[cccdBook]": {
+				"Expression": "{TM1SubsetAll([cccdBook])}"
+			},
+			"[cccdCenter].[cccdCenter]": {
+				"Expression": "{[cccdCenter].[cccdCenter].[0000]}"
+			},
+			"[cccdScenario].[cccdScenario]": {
+				"Expression": "{[cccdScenario].[cccdScenario].[Actuals], [cccdScenario].[cccdScenario].[Final Budget], [cccdScenario].[cccdScenario].[Forecast]}"
+			},
+			"[cccdYear].[cccdYear]": {
+				"IsPublic": true,
+				"SubsetName": "zzActualYear"
+			}
+		},
+		"ExpandAboves": {
+			"[cccdAccount].[cccdAccount]": false,
+			"[cccdAnalysis].[cccdAnalysis]": false,
+			"[cccdBook].[cccdBook]": false,
+			"[cccdCenter].[cccdCenter]": false,
+			"[cccdPeriod].[cccdPeriod]": false,
+			"[cccdScenario].[cccdScenario]": false,
+			"[cccdShip].[cccdShip]": false,
+			"[cccdYear].[cccdYear]": false
+		}
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"@type":"Cube",
+	"Name":"cccdRev_Info_FinPeriod",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')"
+		},
+		{
+			"@id":"Dimensions('cccdYear')"
+		},
+		{
+			"@id":"Dimensions('cccdFinPeriods')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Index')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Info_FinPeriod_Msr')"
+		}
+	],
+	"Rules@Code.link":"cccdRev_Info_FinPeriod.rules",
+	"Views@Code.links":
+	[
+		"cccdRev_Info_FinPeriod.views/Default.json"
+	]
+}

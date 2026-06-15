@@ -1,0 +1,4 @@
+SKIPCHECK;
+
+FEEDERS;
+[] => DB('cccdFinance','Original',!cccdCenter,!cccdAnalysis,!cccdShip,!cccdScenario,!cccdAccount,!cccdYear,!cccdPeriod);

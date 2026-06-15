@@ -1,0 +1,192 @@
+FEEDSTRINGS;
+SKIPCHECK;
+
+['Win per PCD'] = ['WIN'] \ ['No Rev_Game','PCD'] ;
+
+['Coin In per PCD'] = ['COIN IN'] \ ['No Rev_Game','PCD'] ;
+
+['Drop per PCD'] = ['Drop'] \ ['No Rev_Game','PCD'] ;
+
+['Win per ALBD'] = ['WIN'] \ ['No Rev_Game','ALBD'] ;
+
+['Coin In per ALBD'] = ['COIN IN'] \ ['No Rev_Game','ALBD'] ;
+
+['Drop per ALBD'] = ['Drop'] \ ['No Rev_Game','ALBD'] ;
+
+[{'207','706','456'}]=N:STET;
+
+[]=N:if(DIMIX('cccdYear',!cccdYear)>DIMIX('cccdYear','2008'),CONTINUE,STET);
+
+
+['Forecast']=N:IF(NUMBR(!cccdYear) < NUMBR( DB( '}cccdControls', 'Value', ' Current Actual Year') ),
+     ['Actuals'],
+     IF(NUMBR(!cccdYear) = NUMBR( DB( '}cccdControls', 'Value', 'Current Actual Year') ) &
+         NUMBR( ATTRS( 'cccdPeriod', !cccdPeriod, 'Periodval') ) <= NUMBR( ATTRS( 'cccdPeriod', DB( '}cccdControls', 'Value', 'Current Actual Month'), 'Periodval') ),
+           ['Actuals'],
+           CONTINUE));
+
+
+[{'Forecast','Budget'},'Total USD',{'WIN','Coin In','Drop'}] = N: IF ([cccdCurrency:'EUR'] + [cccdCurrency:'AUD'] + [cccdCurrency:'GBP']  + [cccdCurrency:'USD'] <> 0,
+			          [cccdCurrency:'EUR'] * DB('}cccdFxRates',!cccdScenario,!cccdYear,'EUR','Rate')+
+                                                          [cccdCurrency:'AUD'] * DB('}cccdFxRates',!cccdScenario,!cccdYear,'AUD','Rate')+
+                                                          [cccdCurrency:'GBP'] * DB('}cccdFxRates',!cccdScenario,!cccdYear,'GBP','Rate')+
+                                                          [cccdCurrency:'USD'],
+                                                          CONTINUE) ;
+
+[{'Forecast','Budget'},'Total USD'] = N:IF ([cccdCurrency:'EUR'] + [cccdCurrency:'AUD'] + [cccdCurrency:'GBP']  + [cccdCurrency:'USD'] <> 0,
+                             [cccdCurrency:'EUR'] +
+                             [cccdCurrency:'AUD'] +
+                             [cccdCurrency:'GBP'] +
+                             [cccdCurrency:'USD'] ,
+                           CONTINUE);
+
+
+#  []=N:if(ELISANC('cccdScenario','Planning Scenarios',!cccdScenario)=1,CONTINUE,STET);
+
+
+#[]=N:if(!cccdScenario@='Budget' % !cccdScenario@='Forecast' ,CONTINUE,STET);
+
+# RWG 2025-01-28: Commented out these four rules because we'll use a TI Process instead
+# [{'Budget', 'Forecast'}, 'No Rev_Game','Pax Count' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'), 
+#                              DB ('cccdRev_Info_Time', !cccdScenario, !cccdYear, !cccdPeriod, 'Total Financial Periods', !cccdShip, !cccdRev_Index, 'PAX Count' ),
+#                              0);
+
+# [{'Budget', 'Forecast'}, 'No Rev_Game','Operating Days' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                             DB ('cccdRev_Info_Time', !cccdScenario, !cccdYear, !cccdPeriod, 'Total Financial Periods', !cccdShip, !cccdRev_Index, 'Operating Days in Period' ),
+#                             0);
+
+# [{'Budget', 'Forecast'}, 'No Rev_Game','PCD' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                               DB ('cccdRev_Info_Time', !cccdScenario, !cccdYear, !cccdPeriod, 'Total Financial Periods', !cccdShip, !cccdRev_Index, 'PCD' ), 
+#                               0);
+
+# [{'Budget', 'Forecast'}, 'No Rev_Game','ALBD' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                               DB ('cccdRev_Info_Time', !cccdScenario, !cccdYear, !cccdPeriod, 'Total Financial Periods', !cccdShip, !cccdRev_Index, 'ALBD' ), 
+#                               0);
+
+# ['No Rev_Game','Operating Days' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                              IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year1') &
+#                                  !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                       DIMIX('cccdPeriod',
+#                                                             DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Period1'))),
+#                                  DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days - Period 1'),
+#                                  IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year2') &
+#                                      !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                            DIMIX('cccdPeriod',
+#                                                                  DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Period2'))),
+#                                       DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days - Period 2'),
+#                                       0)),
+#                              0);
+
+# ['No Rev_Game','Pax Count' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter') &
+#                           !cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year1') &
+#                           !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                DIMIX('cccdPeriod',
+#                                                      DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Period1'))),
+#                              DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Pax Count'),
+#                              0);
+
+# ['No Rev_Game','PCD' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                              IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year1') &
+#                                  !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                       DIMIX('cccdPeriod',
+#                                                             DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Period1'))),
+#                                  DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PCD - Period 1'),
+#                                  IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year2') &
+#                                      !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                            DIMIX('cccdPeriod',
+
+#                                                                  DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Period2'))),
+#                                       DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PCD - Period 2'),
+#                                       0)),
+#                              0);
+
+# ['No Rev_Game','ALBD' ] = N: IF (!cccdCurrency @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Currency') &
+#                           !cccdRev_Operating_Days @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Operating Days (Text)') &
+#                           !cccdRev_Itinerary @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Itinerary') &
+#                           !cccdRev_PortOfDep @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'PortOfDep') &
+#                           !cccdRev_Charter @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Charter'),
+#                              IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario,  DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'), !cccdShip, !cccdRev_Index, 'Year1') &
+#                                  !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                       DIMIX('cccdPeriod',
+#                                                             DB('cccdRev_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Index, 'Period1'))),
+#                                  DB('cccdRev_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Index, 'ALBD - Period 1'),
+#                                  IF (!cccdYear @= DB('cccdRev_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Index, 'Year2') &
+#                                      !cccdPeriod @= DIMNM('cccdPeriod',
+#                                                            DIMIX('cccdPeriod',
+#                                                                  DB('cccdRev_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Index, 'Period2'))),
+#                                       DB('cccdRev_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Index, 'ALBD - Period 2'),
+#                                       0)),
+#                              0);
+
+[{'Budget', 'Forecast'}, 'Win'] = N:IF(ATTRS('cccdRev_Game',!cccdRev_Game,'GameType')@='SLOTS',
+                      IF(DB('cccdRev_Info',!cccdScenario,DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),!cccdShip,!cccdRev_Index,'Currency') @= ELPAR('cccdRev_Game',!cccdRev_Game,1) %
+                             (DB('cccdRev_Info',!cccdScenario,DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),!cccdShip,!cccdRev_Index,'Currency') @= 'Total USD' &
+                              ELPAR('cccdRev_Game',!cccdRev_Game,1) @= 'USD'),
+                            ['PCD','No Rev_Game'] *
+                               DB('}cccdRev_GameType_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, ATTRS('cccdRev_Game',!cccdRev_Game,'GameType'),!cccdRev_Index,'Per Diem') *
+                               DB('}cccdRev_Game_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Game, 'Contribution %'),
+                          0),
+
+                      ['PCD','No Rev_Game'] *
+                           DB('}cccdRev_GameType_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, ATTRS('cccdRev_Game',!cccdRev_Game,'GameType'),!cccdRev_Index,'Per Diem') *
+                           DB('}cccdRev_Game_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Game, 'Contribution %'));
+
+[{'Budget', 'Forecast'}, 'Coin In'] = N:IF(ATTRS('cccdRev_Game',!cccdRev_Game,'GameType')@='SLOTS',
+                      IF(DB('cccdRev_Info',!cccdScenario,DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),!cccdShip,!cccdRev_Index,'Currency') @= ELPAR('cccdRev_Game',!cccdRev_Game,1) %
+                             (DB('cccdRev_Info',!cccdScenario,DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),!cccdShip,!cccdRev_Index,'Currency') @= 'Total USD' &
+                              ELPAR('cccdRev_Game',!cccdRev_Game,1) @= 'USD'),
+                          ['WIN'] \ DB('}cccdRev_Game_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Game, 'Hold %'),
+                          0),
+                     0);
+
+[{'Budget', 'Forecast'}, 'Drop'] = N:IF(ATTRS('cccdRev_Game',!cccdRev_Game,'GameType')@='Tables',
+                     ['WIN'] \ DB('}cccdRev_Game_Info', !cccdScenario, DB('}cccdControls', 'Value', 'Revenue ' | !cccdScenario | ' Year'),  !cccdShip, !cccdRev_Game, 'Hold %'),
+                     0);
+
+FEEDERS;
+[{'Budget', 'Forecast'}, 'Operating Days'] => ['ALBD'], ['PCD'], ['PAX Count'];
+  
+['Actuals']=>['Forecast'];
+[{'Budget', 'Forecast'}, 'PCD','No Rev_Game']=>['Total Games','Win'],['Total Games','Drop'],['Total Games','Coin In'];
+[cccdCurrency:{'USD','EUR','GBP','AUD'}] => [cccdCurrency:'TOTAL USD'];
+[{'Budget', 'Forecast'}, 'WIN'] => ['DROP'];
+
+[{'Budget', 'Forecast'}, 'ALBD']=> DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, !cccdScenario, '903001', !cccdYear, !cccdPeriod);
+[{'Budget', 'Forecast'}, 'PCD'] => DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, !cccdScenario, '903002', !cccdYear, !cccdPeriod);
+['Total USD','Slots','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422010',!cccdYear,!cccdPeriod);
+['Total USD','NoRev_Game','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422010',!cccdYear,!cccdPeriod);
+['Total USD','Table Games','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422015',!cccdYear,!cccdPeriod);
+['Total USD','Arcade','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422020',!cccdYear,!cccdPeriod);
+['Total USD','Tournaments','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422025',!cccdYear,!cccdPeriod);
+['Total USD',cccdRev_Game:'Other','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422005',!cccdYear,!cccdPeriod);
+['Total USD','Poker','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422005',!cccdYear,!cccdPeriod);
+['Total USD','Bingo','WIN','Planning Scenarios'] => DB('cccdFinance','Original','5225','0000',!cccdShip,!cccdScenario,'422030',!cccdYear,!cccdPeriod);

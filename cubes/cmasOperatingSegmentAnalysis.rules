@@ -1,0 +1,94 @@
+SKIPCHECK;
+
+['FY2012'] =C: 0;
+['FY2013'] =C: 0;
+['FY2011'] =C: 0;
+
+
+
+['Forecast']=N:IF(NUMBR(!cmasYear) < NUMBR( DB( '}cccdControls', 'Value', ' Current Actual Year') ),
+     ['Actual'],
+     IF(NUMBR(!cmasYear) = NUMBR( DB( '}cccdControls', 'Value', 'Current Actual Year') ) &
+         NUMBR( ATTRS( 'cmasMonth', !cmasMonth, 'Monthval') ) <= NUMBR( ATTRS( 'cmasMonth', DB( '}cccdControls', 'Value', 'Current Actual Month'), 'Monthval') ),
+           ['Actual'],
+           CONTINUE));
+
+
+
+['RPT USD CYAR', 'Voyage Stats'] = N: ['Balance'];
+
+# For Actual - Prior to 2016 get FX rate from glbFXRates cube
+# For Actual - 2016 and after FX rate loaded to cmasOperatingSegmentInfo cube
+['RPT USD CYAR'] = N:
+IF(
+   ELISANC ('cmasScenario', 'Planning Scenarios', !cmasScenario ) = 1
+,
+   ['Balance'] * DB('}cccdFxRates',!cmasScenario,!cmasYear,!cmasCurrency,'Rate')
+,
+   IF(
+      NUMBR(!cmasYear) < 2016
+   ,
+      ['Balance'] * DB('glbFXRates',!cmasCurrency,'ENDING','RPT_USD','CYAR',!cmasYear,!cmasMonth)
+   ,
+      ((['Balance'] - ['COS_AID_IBC_GL']) * DB('cmasOperatingSegmentInfo', !cmasOperatingSegment, 'FS_RATE')) +
+      (['COS_AID_IBC_GL'] * DB('glbFxRates',!cmasCurrency,'ENDING','RPT_USD','CYAR',!cmasYear,!cmasMonth))
+   )
+);
+
+
+
+['Win per PCD'] = ['TOTAL REVENUE'] \ ['VOYAGE STATS', 'PCD'];
+['Win per ALBD'] = ['TOTAL REVENUE'] \ ['VOYAGE STATS', 'ALBD'];
+['Drop per PCD'] = ['DROP'] \ ['VOYAGE STATS', 'PCD'];
+['Drop per ALBD'] = ['DROP'] \ ['VOYAGE STATS', 'ALBD'];
+['Tips as % of Drop'] = ['TIPS'] \ ['DROP'];
+['Hold %'] = ['TOTAL REVENUE'] \ ['DROP'];
+
+['COIN IN per PCD'] = ['COIN_IN'] \ ['VOYAGE STATS', 'PCD'];
+['COIN IN per ALBD'] = ['COIN_IN'] \ ['VOYAGE STATS', 'ALBD'];
+['Hold % Slots'] = ['SLOTWIN_ACTUAL'] \ ['COIN_IN'];
+
+
+FEEDERS;
+
+['Actual']=>['Forecast'];
+['Balance'] => ['RPT USD CYAR'];
+
+['PCD'] => ['Win per PCD'];
+['TOTAL REVENUE'] => ['Win per PCD'];
+['ALBD'] => ['Win per ALBD'];
+['TOTAL REVENUE'] => ['Win per ALBD'];
+
+
+['DROP'] => ['Drop per PCD'];
+['PCD'] => ['DROP per PCD'];
+['DROP'] => ['Drop per ALBD'];
+['ALBD'] => ['DROP per ALBD'];
+
+['DROP'] => ['Tips as % of Drop'];
+['TIPS'] => ['Tips as % of Drop'];
+
+['DROP'] => ['Hold %'];
+['TOTAL REVENUE'] => ['Hold %'];
+
+['PCD'] => ['COIN IN per PCD'];
+['ALBD'] => ['COIN IN per ALBD'];
+['COIN_IN'] => ['COIN IN per PCD'];
+['COIN_IN'] => ['COIN IN per ALBD'];
+['COIN_IN'] => ['Hold % Slots'];
+['SLOTWIN_ACTUAL'] => ['Hold % Slots'];
+
+#R. Amin - PCD & ALBD
+#['ALBD', 'Actual']=> DB('cccdFinance', 'ALBD', '0000', '0000', !cccdShip, 'Actuals', '411405', !cmasYear, !cmasMonth);
+#['PCD', 'Actual'] => DB('cccdFinance', 'PCD', '0000', '0000', !cccdShip, 'Actuals', '411405', !cmasYear, !cmasMonth);
+
+#['ALBD']=> DB('cccdFinance', 'ALBD', '0000', '0000', !cccdShip, !cmasScenario, '411405', !cmasYear,!cmasMonth);
+#['PCD'] => DB('cccdFinance', 'PCD', '0000', '0000', !cccdShip, !cmasScenario, '411405', !cmasYear, !cmasMonth);
+
+#WG - PCD & ALBD feed to Acct Dim
+#WG - 08-23-2022
+['ALBD', 'Actual']=> DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, 'Actuals', '903001', !cmasYear, !cmasMonth);
+['PCD', 'Actual'] => DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, 'Actuals', '903002', !cmasYear, !cmasMonth);
+
+['ALBD']=> DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, !cmasScenario, '903001', !cmasYear,!cmasMonth);
+['PCD'] => DB('cccdFinance', 'Original', '0000', '0000', !cccdShip, !cmasScenario, '903002', !cmasYear, !cmasMonth);
